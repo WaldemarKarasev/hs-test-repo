@@ -41,3 +41,29 @@ test-suite sample-tests
     filepath,
     pretty-terminal
   default-language:  Haskell2010
+
+
+
+executable playground-exe
+  type:              exitcode-stdio-1.0
+  main-is:           Playground.hs
+  hs-source-dirs:    . src
+  other-modules:
+    Util
+    Part1.Tasks
+  build-depends:
+    base,
+    safe-exceptions,
+    tasty,
+    tasty-hunit,
+    tasty-quickcheck,
+    tasty-discover,
+    tasty-html,
+    aeson,
+    stm,
+    mtl,
+    containers,
+    directory,
+    filepath,
+    pretty-terminal
+  default-language:  Haskell2010
