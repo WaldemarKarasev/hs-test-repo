@@ -2,6 +2,7 @@ module Part1.Tasks where
 
 import Util(notImplementedYet)
 import GHC.Real (fromIntegral)
+import Data.List (sort)
 
 factorial :: Int -> Integer
 factorial 0 = 1
@@ -58,9 +59,37 @@ myGCD a b =
     
 
 -- является ли дата корректной с учётом количества дней в месяце и
--- вискокосных годов?
+-- вискокосных годов? 
+-- day -> month -> year
 isDateCorrect :: Integer -> Integer -> Integer -> Bool
-isDateCorrect = notImplementedYet
+isDateCorrect day month year 
+    | day <= dayInMonth && day > 0 = True 
+    | otherwise = False
+    where
+        -- isLeap = (year `mod` 4 == 0 && year `mod` 100 /= 0) 
+        --     && ((year `mod` 4 == 0) && (year `mod` 100 /= 0) && (year `mod` 400 /= 0))
+        isLeap = (year `mod` 400 == 0) || (year `mod` 4 == 0 && year `mod` 100 /= 0)
+
+        dayInMonth =
+            case month of 
+            1 -> 31 
+            2 -> if isLeap then 29 else 28 
+            3 -> 31
+            4 -> 30
+            5 -> 31
+            6 -> 30
+            7 -> 31
+            8 -> 31
+            9 -> 30 
+            10 -> 31
+            11 -> 30
+            12 -> 31
+            _ -> 0
+            
+        
+
+
+
 
 -- возведение числа в степень, duh
 -- готовые функции и плавающую арифметику использовать нельзя
@@ -70,15 +99,23 @@ myPow x n = x * myPow x (n-1)
 
 -- является ли данное число простым?
 isPrime :: Integer -> Bool
-isPrime = notImplementedYet
+isPrime n 
+    | n < 2 = False 
+    | otherwise  = null [d | d <- [2..limit], n `mod` d == 0]
+    where
+        limit = floor . sqrt $ fromInteger n 
 
 type Point2D = (Double, Double)
+
+
 
 -- рассчитайте площадь многоугольника по формуле Гаусса
 -- многоугольник задан списком координат
 shapeArea :: [Point2D] -> Double
---shapeArea points = notImplementedYet
 shapeArea = notImplementedYet
+-- shapeArea points 
+--     | length points < 3 = 0.0
+--     | otherwise 2.0
 
 -- треугольник задан длиной трёх своих сторон.
 -- функция должна вернуть
@@ -87,4 +124,18 @@ shapeArea = notImplementedYet
 --  2, если он прямоугольный
 --  -1, если это не треугольник
 triangleKind :: Double -> Double -> Double -> Integer
-triangleKind a b c = notImplementedYet
+triangleKind l1 l2 l3
+    | not isTriangle = -1 
+    | max^2 > a^2 + b^2 = 0
+    | max^2 < a^2 + b^2 = 1
+    | otherwise  = 2
+    where
+        isTriangle = l1 + l2 > l3 && l1 + l3 > l2 && l2 + l3 > l1
+        [a, b, max] = sort [l1, l2, l3]
+        -- (a, b, max) = split3 l1 l2 l3
+
+-- split3 :: Double -> Double -> Double -> (Double, Double, Double)
+-- split3 a b c 
+--     | a >= b && a >= c = (b, c, a)
+--     | b >= a && b >= c = (a, c, b)
+--     | otherwise = (a, b, c)
