@@ -86,11 +86,6 @@ isDateCorrect day month year
             12 -> 31
             _ -> 0
             
-        
-
-
-
-
 -- возведение числа в степень, duh
 -- готовые функции и плавающую арифметику использовать нельзя
 myPow :: Integer -> Integer -> Integer
@@ -107,15 +102,17 @@ isPrime n
 
 type Point2D = (Double, Double)
 
-
-
 -- рассчитайте площадь многоугольника по формуле Гаусса
 -- многоугольник задан списком координат
 shapeArea :: [Point2D] -> Double
-shapeArea = notImplementedYet
--- shapeArea points 
---     | length points < 3 = 0.0
---     | otherwise 2.0
+shapeArea points 
+    | length points < 3 = 0.0
+    | otherwise = 0.5 * abs (sum crossProduct)
+    where
+        shiftedPoints = tail points ++ [head points]
+        bootstrapPairsList = zip points shiftedPoints
+        crossProduct = [x1 * y2 - x2 * y1 | ((x1, y1), (x2, y2)) <- bootstrapPairsList]
+
 
 -- треугольник задан длиной трёх своих сторон.
 -- функция должна вернуть
